@@ -1,0 +1,621 @@
+/* ============================ general utilities ============================ */
+
+/* to visually hide the skip link off-screen, but keep it accessible to screen readers and keyboard users */
+.skip-link {
+    position: absolute; /* to remove the link from normal document flow */
+    left: -9999px; /* to push it far off the screen (left side) */
+    top: auto; /* to keep top placement flexible */
+    width: 1px; /* to set a minimal width to remain accessible */
+    height: 1px; /* to set a minimal height to remain accessible */
+    overflow: hidden; /* to prevent content overflow from being visible */
+}
+
+/* to style the skip link when focused (e.g., via keyboard navigation) */
+.skip-link:focus-visible {
+    position: static; /* to return to normal flow so it's visible */
+    width: auto; /* to expand to fit text */
+    height: auto; /* to expand to fit text */
+    padding: 1em; /* to add space around the link for readability */
+    background-color: #ffcc00; /* to set a high contrast yellow background for visibility */
+    color: black; /* to set a black text for strong readability */
+    font-weight: bold; /* to set a bold text for emphasis */
+    z-index: 1000; /* to ensure it's on top of other elements */
+}
+
+/* style to visually hide labels while keeping them accessible */
+.visuallyHidden {
+    position: absolute; /* to remove element from normal document flow */
+    width: 0.0625em; /* to make element very small horizontally */
+    height: 0.0625em; /* to make element very small vertically */
+    margin: -0.0625em; /* to shift element off-screen */
+    padding: 0; /* to remove internal spacing */
+    overflow: hidden; /* to hide content overflow */
+    border: 0; /* to remove border from element */
+    clip-path: inset(50%); /* to clip content using inset method */
+    white-space: nowrap; /* to prevent label from breaking into multiple lines */
+}
+
+/* css class used to reveal nav bar when toggled on small screens */
+#navigationBar.show {
+    display: flex !important; /* to override 'display: none' to show nav */
+}
+
+
+
+/* ============================ base structure ============================ */
+
+/* general body styles to set base font, colour, layout, and spacing */
+body {
+    font-family: Arial, sans-serif; /* to set a readable sans-serif font */
+    background-color: #e6f0ff; /* to set a light blue background for a soft look */
+    margin: 0; /* to remove default browser margin */
+    padding: 0; /* to remove default browser padding */
+    color: #000; /* to set default text colour to black */
+    font-size: 1rem; /* to set a base font size (typically 16px) */
+    line-height: 1.6; /* to set a comfortable line height for readability */
+}
+
+
+
+/* ============================ header section ============================ */
+
+/* header container that holds the logo and page title */
+#header {
+    display: flex; /* to enable flex layout */
+    align-items: center; /* to vertically align header content */
+    justify-content: center; /* to centre header content horizontally */
+    position: relative; /* to enable absolute positioning for child elements */
+    background-color: #003366; /* to set a dark blue background */
+    color: white; /* to set a white text for contrast */
+    padding: 1em; /* to add spacing inside the header */
+}
+
+/* logo container positioned on the left side inside header */
+#webLogo {
+    position: absolute; /* to remove the logo from normal flow */
+    left: 1em; /* to position logo from the left side of header */
+    top: 50%; /* to place logo halfway vertically */
+    transform: translateY(-50%); /* to vertically centre the logo precisely */
+}
+
+/* logo image styling inside header */
+#webLogo img {
+    width: 3em; /* to set fixed width for the logo image */
+    height: auto; /* to keep image aspect ratio consistent */
+}
+
+/* main heading and title styling */
+#pageTitle {
+    margin: 0; /* to remove default margin */
+    font-size: 2em; /* to increase the size of the page title */
+    text-align: center; /* to centre the title horizontally */
+    width: 100%; /* to make title span full width of header */
+}
+
+
+
+/* ============================ navigation section ============================ */
+
+/* navigation bar styling using flex layout */
+#navigationBar {
+    display: flex; /* to lay out navigation items in a row */
+    justify-content: center; /* to centre nav links horizontally */
+    background-color: #004080; /* to set a medium blue background */
+    padding: 0.5em; /* to set space inside nav bar */
+    width: 100%; /* to make the navigation span the full page width */
+    box-sizing: border-box; /* to include padding inside total width */
+}
+
+/* list container inside the navigation bar */
+#navigationBar ul {
+    list-style: none; /* to remove default list bullet points */
+    display: flex; /* to align list items horizontally */
+    gap: 2em; /* to add spacing between list items */
+    margin: 0; /* to remove default margin */
+    padding: 0; /* to remove padding around the list */
+}
+
+/* list item styling inside the navigation bar */
+#navigationBar li {
+    display: inline-block; /* to keep items on the same line while allowing block features */
+}
+
+/* hover and focus effect for navigation links */
+.navigationLink:hover, 
+.navigationLink:focus {
+    text-decoration: none; /* to remove underline on hover/focus */
+    border-color: rgba(255, 255, 255, 0.5); /* to add a subtle border effect */
+    background-color: rgba(255, 255, 255, 0.45); /* to add a soft white background on hover */
+    transform: translateY(-0.2em); /* to slightly lift the link on hover */
+    box-shadow: 0 0.2em 0.5em rgba(0, 0, 0, 0.2); /* to add shadow for hover depth effect */
+}
+
+/* focus outline for navigation links (accessibility requirement) */
+.navigationLink:focus {
+    outline: 0.2em solid #ffcc00; /* to set a yellow outline for high visibility */
+    outline-offset: 0.125em; /* to add space between element and outline */
+}
+
+/* active state styling for navigation links */
+.navigationLink:active {
+    transform: translateY(0); /* to reset position after clicking */
+    box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.2); /* to add subtle pressed shadow effect */
+}
+
+/* style for the current page link in the navigation */
+.navigationLink[aria-current="page"] {
+    background-color: #003366; /* to set a darker background for active link */
+    box-shadow: inset 0 0 0 0.15em #ffffff; /* to create an inner white border effect */
+    font-weight: bolder; /* to make it stand out even more */
+}
+
+/* button shown in mobile view to toggle the nav menu visibility */
+#menuToggle {
+    display: none; /* to hide the toggle button by default (only shown via media query) */
+    background-color: #004080; /* to match Pay button for design consistency */
+    border: none; /* to remove default button border */
+    color: white; /* to set a white text for contrast */
+    font-size: 1rem; /* to set a default readable size */
+    padding: 0.5em; /* to set a clickable padding */
+    width: 100%; /* to set full-width on small screens */
+    text-align: left; /* to align text left like a hamburger menu */
+    cursor: pointer; /* to show pointer on hover for UX clarity */
+}
+
+
+
+/* ============================ main layout section ============================ */
+
+/* main content area wrapping the book list */
+#mainBody {
+    padding: 1.25em; /* to set a space around the content */
+    max-width: 1400px; /* to set max width for large displays */
+    margin: 0 auto; /* to centre the content horizontally */
+}
+
+/* container for all book entries using grid layout */
+#bookList {
+    display: grid; /* to enable CSS grid layout */
+    grid-template-columns: 1fr; /* to set a single column by default */
+    gap: 1.25em; /* to set a space between books */
+    justify-content: center; /* to centre content inside the grid */
+}
+
+/* heading styling for book collection section */
+#mainBody #bookList h2#bookCollection {
+    color: #003366; /* to set heading colour matching the theme */
+    margin: 0 0 1em 0; /* to remove top margin and add space below */
+    font-size: 1.8em; /* to enlarge section heading */
+    text-align: center; /* to centre the heading text */
+    width: 100%; /* to stretch heading across full section width */
+    padding-bottom: 0.5em; /* to add spacing below the heading */
+    border-bottom: 2px solid #004080; /* to create an underline with blue border */
+    font-weight: bold; /* to emphasise the heading with bold text */
+    grid-column: 1 / -1; /* to make the heading span across all columns in grid */
+}
+
+
+
+/* ============================ book cards section ============================ */
+
+/* styles for each individual book card */
+.book {
+    display: flex; /* to set horizontal flex layout */
+    flex-direction: row; /* to set content side-by-side */
+    align-items: stretch; /* to stretch children to same height */
+    background-color: white; /* to set a white card background */
+    border-radius: 0.5em; /* to set rounded card corners */
+    box-shadow: 0 0.25em 0.375em rgba(0, 0, 0, 0.1); /* to set a soft shadow for depth */
+    overflow: hidden; /* to clip content to rounded corners */
+    width: 100%; /* to set full available width */
+    min-height: 20em; /* to ensure consistent block size */
+    box-sizing: border-box; /* to include padding/border in width */
+}
+
+/* container for the image on the left side of the book card */
+.faceImage {
+    flex: 0 0 40%; /* to take 40% of the horizontal space */
+    display: flex; /* to use flexbox to position image */
+    align-items: center; /* to vertically centre the image */
+    justify-content: center; /* to horizontally centre the image */
+    background-color: #f5f5f5; /* to set a light gray background for contrast */
+    min-width: 150px; /* to prevent too narrow image area */
+}
+
+/* style for the image displayed inside the book card */
+.faceImage img {
+    width: 100%; /* to fill container */
+    height: auto; /* to maintain aspect ratio */
+    max-height: 100%; /* to restrain vertical overflow */
+    max-width: 100%; /* to restrain horizontal overflow */
+    object-fit: contain; /* to prevent distortion, fits image nicely */
+    display: block; /* to remove unwanted gaps below image */
+}
+
+/* container for the book description and pay button */
+.introductionAndPay {
+    flex: 1; /* to fill the remaining space */
+    display: flex; /* to create flexible layout */
+    flex-direction: column; /* to stack title, text, and button */
+    justify-content: space-between; /* to push button to bottom */
+    padding: 1em; /* to set space around content */
+    min-width: 0; /* to prevent overflow in tight spaces */
+}
+
+/* heading text inside book description */
+.shortIntroduction h3 {
+    margin-top: 0; /* to remove top margin */
+    font-size: 1.2em; /* to set a prominent heading */
+}
+
+/* paragraph text inside book description */
+.shortIntroduction p {
+    margin-top: 0.5em; /* to set a space after heading */
+    line-height: 1.5; /* to set a readable line spacing */
+}
+
+/* container for the "Pay" button at the bottom of card */
+.payButton {
+    margin-top: auto; /* to push button to bottom of block */
+    text-align: center; /* to centre the button */
+    padding-top: 1em; /* to set a space above button */
+}
+
+
+
+/* ============================ payment section ============================ */
+
+/* container for the entire payment section */
+#paymentDetails {
+    max-width: 62.5em; /* to constrain width */
+    margin: 0 auto; /* to centre content */
+}
+
+/* heading for the payment options section */
+#paymentOptions {
+    font-size: 1.5em; /* to set heading size */
+    color: #000; /* to set heading colour */
+    border-block-end: 0.0625em solid #ddd; /* to add subtle bottom border */
+    padding-block-end: 0.625em; /* to add space before the border */
+    margin-block-end: 1.25em; /* to add space after the heading */
+}
+
+/* container that holds both heading and card logos side by side */
+#paymentMethods {
+    display: flex; /* to arrange heading and logos in one line */
+    align-items: center; /* to align heading and logos vertically */
+    gap: 1em; /* to add space between the heading and logos */
+    flex-wrap: wrap; /* to allow wrapping on smaller screens */
+}
+
+/* heading element inside the payment method block */
+#paymentMethods h3 {
+    font-size: 1.25em; /* to set subheading size */
+    margin: 0; /* to remove bottom margin */
+    white-space: nowrap; /* to prevent line breaks in heading */
+}
+
+/* container for credit card logos */
+#cardLogo {
+    display: flex; /* to arrange logos horizontally */
+    align-items: center; /* to align logos vertically */
+    gap: 0.625em; /* to add space between logos */
+    margin: 0; /* to remove top/bottom margin */
+}
+
+/* individual credit card logo images */
+#cardLogo img {
+    height: 2.5em; /* to set logo height */
+    width: auto; /* to maintain aspect ratio */
+}
+
+
+
+/* ============================ form structure ============================ */
+
+/* container for the credit card input form */
+#cardDetails {
+    background-color: #e0e0e0; /* to set light gray background */
+    padding: 1.25em; /* to add internal spacing */
+    border-radius: 0.3125em; /* to add rounded corners */
+}
+
+/* form layout inside the card details section */
+#cardDetails form {
+    display: grid; /* to use grid layout for form elements */
+    gap: 1em; /* to add space between form elements */
+    align-items: start; /* to align form items at the top */
+}
+
+/* label styling for each form input */
+#cardDetails label {
+    font-weight: bold; /* to make labels stand out */
+    display: inline-block; /* to enable width setting */
+    width: 9.375em; /* to align form controls */
+    vertical-align: middle; /* to align label text with input fields */
+}
+
+/* input box for entering the card number */
+#cardNumber {
+    width: 100%; /* to make input fill available space */
+    padding: 0.625em; /* to add internal spacing */
+    border: 0.0625em solid #ccc; /* to add subtle border */
+    border-radius: 0.1875em; /* to add rounded corners */
+    box-sizing: border-box; /* to include padding in width calculation */
+}
+
+/* style for fieldset containing expiry date */
+fieldset {
+    border: none; /* to remove default border */
+    padding: 0; /* to remove default padding */
+    margin: 0; /* to remove default margin */
+}
+
+/* style for the legend inside expiry fieldset */
+fieldset legend {
+    font-weight: bold; /* to make legend text bold */
+    margin-block-end: 0.3125em; /* to add space below the legend */
+    float: left; /* to position the legend to the left side */
+    width: 9.375em; /* to align with other form labels */
+}
+
+/* container for expiry dropdowns grouped together */
+.expiry-group {
+    display: inline-block; /* to place expiry dropdowns inline with legend */
+}
+
+/* style specifically for month and year dropdowns */
+#expMonth, #expYear {
+    padding: 0.625em; /* to add internal spacing */
+    border: 0.0625em solid #ccc; /* to add subtle border */
+    border-radius: 0.1875em; /* to add rounded corners */
+    background-color: white; /* to set a white background */
+    margin-inline-end: 0.625em; /* to add space between the dropdowns */
+    min-width: 9.375em; /* to define minimum width for consistent layout */
+}
+
+/* style specifically for the security code input field */
+#securityCode {
+    padding: 0.625em; /* to add internal spacing */
+    border: 0.0625em solid #ccc; /* to add subtle border */
+    border-radius: 0.1875em; /* to add rounded corners */
+    width: 9.375em; /* to set a fixed width */
+}
+
+/* to style hints under card number and security code inputs */
+.inputHint {
+    margin-top: 0.25em; /* to reduce the space between input and hint */
+    margin-bottom: 1em; /* to add space below the hint */
+    font-size: 0.875em; /* to set a smaller text size */
+    display: block; /* to make hint appear as a block element */
+    color: #333; /* to use a soft black for readability */
+    padding-left: 0; /* to align with the left edge of the input */
+    width: 100%; /* to match the width of input boxes */
+    box-sizing: border-box; /* to make padding count inside the width */
+}
+
+
+
+/* ============================ buttons section ============================ */
+
+/* base style for all button-like elements across the website */
+.button-like {
+    display: inline-block; /* to make the element behave like a button */
+    padding: 0.6em 1.25em; /* to set a comfortable internal spacing */
+    background-color: #0066cc; /* to set a bright blue background */
+    color: white; /* to set white text for contrast */
+    font-weight: bold; /* to make the button text stand out */
+    text-decoration: none; /* to remove underline for links */
+    border: none; /* to remove default border */
+    border-radius: 0.375em; /* to set slightly rounded corners */
+    cursor: pointer; /* to show pointer cursor on hover */
+    font-size: 1rem; /* to set default font size */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease; /* to set smooth visual effects */
+}
+
+/* hover and focus effect for interactive feedback */
+.button-like:hover,
+.button-like:focus {
+    background-color: #004d99; /* to darken background on hover/focus */
+    transform: translateY(-0.15em); /* to slightly lift the button */
+    box-shadow: 0 0.25em 0.5em rgba(0, 0, 0, 0.15); /* to add a soft outer shadow */
+}
+
+/* focus outline for button-like elements (accessibility requirement) */
+.button-like:focus {
+    outline: 0.2em solid #ffcc00; /* to set a yellow outline for high visibility */
+    outline-offset: 0.125em; /* to add space between element and outline */
+}
+
+/* active effect when the button is clicked */
+.button-like:active {
+    transform: translateY(0); /* to reset button position */
+    box-shadow: inset 0 0.125em 0.25em rgba(0, 0, 0, 0.15); /* to add an inner shadow on press */
+}
+
+/* style for submit button */
+#submitButton {
+    margin: 0.625em auto; /* to centre button with space above and below */
+    display: block; /* to allow margin auto to work */
+}
+
+
+
+/* ============================ fallback section ============================ */
+
+/* fallback message styling for users without JavaScript */
+.noscript-warning {
+    background-color: #fff3cd; /* to set a soft yellow background for attention */
+    color: #856404; /* to set a dark text colour for readability */
+    padding: 1em; /* to add space inside the warning box */
+    border: 1px solid #ffeeba; /* to set a subtle border matching the background */
+    border-radius: 0.375em; /* to round the corners for a consistent style */
+    font-weight: bold; /* to make the message text stand out */
+    margin: 1em 0; /* to add vertical spacing before and after the box */
+    text-align: center; /* to centre the warning text */
+}
+
+
+
+/* ============================ media queries ============================ */
+
+/* media query for very small screens (max-width: 30em) */
+@media screen and (max-width: 30em) {
+
+    /* ============================ book cards section ============================ */
+
+    /* to make book cards shorter for very small screens */
+    .book {
+        min-height: auto; /* to remove fixed height to allow flexibility */
+    }
+
+    /* to make image container narrower on small screens */
+    .faceImage {
+        flex: 0 0 25%; /* to make image container narrower */
+    }
+}
+
+/* media query for small screens (max-width: 48em) */
+@media screen and (max-width: 48em) {
+
+    /* ============================ header section ============================ */
+
+    /* to centre-align header content */
+    #header {
+        text-align: center; /* to re-centre header content */
+    }
+
+    /* to reduce logo size on small screens */
+    #webLogo img {
+        width: 3em; /* to keep logo visible but compact */
+    }
+
+
+
+    /* ============================ navigation section ============================ */
+
+    /* to hide navigation bar until toggled on small screens */
+    #navigationBar {
+        display: none; /* to hide nav bar initially for toggling */
+        flex-direction: column; /* to stack links vertically */
+        align-items: center; /* to align items to the centre */
+        padding: 0.5em; /* to set a padding for spacing inside */
+        width: 100%; /* to ensure it stretches across full width */
+    }
+
+    /* to adjust individual navigation link layout */
+    .navigationLink {
+        width: 90%; /* to make nav links almost full width */
+        margin: 0.2em 0; /* to add spacing between nav items */
+        padding: 0.5em; /* to make each link a nice block */
+        text-align: center; /* to centre text in buttons */
+    }
+
+    /* to show menu toggle button on small screens */
+    #menuToggle {
+        display: block; /* to show toggle button on smaller screens */
+    }
+
+
+
+    /* ============================ main layout section ============================ */
+
+    /* to adjust heading for book collection section */
+    #mainBody #bookList h2#bookCollection {
+        font-size: 1.5em; /* to reduce heading size for small screens */
+        margin-bottom: 0.75em; /* to decrease space below heading */
+        padding-bottom: 0.3em; /* to reduce underline spacing */
+    }
+
+
+
+    /* ============================ book cards section ============================ */
+
+    /* to adjust book layout for small screens */
+    .book {
+        min-height: 12em; /* to reduce card height */
+    }
+
+    /* to reduce image container size on narrow screens */
+    .faceImage {
+        flex: 0 0 30%; /* to reduce image size for narrow screens */
+    }
+
+    /* to adjust heading inside book description */
+    .shortIntroduction h3 {
+        font-size: 1em; /* to scale down heading size */
+    }
+
+    /* to adjust paragraph inside book description */
+    .shortIntroduction p {
+        font-size: 0.9em; /* to set a smaller body text for readability */
+    }
+
+    /* to adjust space above pay button */
+    .payButton {
+        margin-top: 0.5em; /* to add space above button */
+    }
+
+
+
+    /* ============================ form structure ============================ */
+
+    /* to adjust form layout for small screens */
+    #cardDetails label, fieldset legend {
+        width: 100%; /* to make labels full width */
+        display: block; /* to place labels above inputs */
+        margin-block-end: 0.3125em; /* to add space after labels */
+    }
+
+    /* to reduce dropdown width slightly */
+    #expMonth, #expYear {
+        min-width: 8.125em; /* to slightly reduce dropdown width */
+    }
+
+    /* to make expiry dropdown group fill width */
+    .expiry-group {
+        width: 100%; /* to make dropdowns use available width */
+    }
+
+
+    
+    /* ============================ buttons section ============================ */
+
+    /* to reduce button padding and font size for small screens */
+    .button-like {
+        padding: 0.5em 1em; /* to set a smaller button size */
+        font-size: 0.9em; /* to scale font for mobile */
+    }
+}
+
+/* media query for medium screens (between 48em and 75em) */
+@media screen and (min-width: 48em) and (max-width: 75em) {
+
+    /* ============================ book cards section ============================ */
+
+    /* to reduce height of book cards for mid-size screens */
+    .book {
+        min-height: 18em; /* to set a slightly shorter block height for mid-size screens */
+    }
+
+    /* to slightly reduce heading size inside book cards */
+    .shortIntroduction h3 {
+        font-size: 1.1em; /* to set a slightly reduced heading for better fit */
+    }
+}
+
+/* media query for large screens to change book layout */
+@media screen and (min-width: 75em) {
+
+    /* ============================ main layout section ============================ */
+
+    /* layout for the book list grid on large screens */
+    #bookList {
+        grid-template-columns: 1fr 1fr; /* to display books in two equal-width columns on large screens */
+    }
+
+    /* layout adjustment to span heading across both columns */
+    #bookCollection {
+        grid-column: 1 / span 2; /* to span the full grid width across both columns */
+    }
+}

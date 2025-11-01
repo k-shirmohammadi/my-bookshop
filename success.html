@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for your purchase! Your payment was successful at My Bookshop. View your card confirmation here.">
+    <meta name="robots" content="noindex, nofollow">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+    <title>Success</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#mainBody" class="skip-link">Skip to main content</a>
+    <header id="header">
+      <div id="webLogo">
+        <img src="image/logo.png" alt="Website logo">
+      </div>
+      <h1 id="pageTitle">My Bookshop</h1>
+    </header>
+
+    <button id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+
+    <nav id="navigationBar" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" class="navigationLink button-like" title="Return to homepage">Home</a></li>
+        <li><a href="about.html" class="navigationLink button-like" title="Learn about our mission">About Us</a></li>
+        <li><a href="contact.html" class="navigationLink button-like" title="Get in touch with us">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <main id="mainBody">
+      <noscript>
+        <div class="noscript-warning">
+          This page relies on JavaScript to display your payment confirmation. Please enable JavaScript to view your card summary.
+        </div>
+      </noscript>
+
+      <section id="paymentDetails" aria-labelledby="successfulPayment">
+        <h2 id="successfulPayment">You have successfully entered your credit card details.</h2>
+        <div id="paymentMethods">
+          <h3>Debit / Credit Card</h3>
+          <div id="cardLogo">
+            <img src="image/mastercard.png" alt="MasterCard logo">
+            <img src="image/visa.png" alt="Visa Card logo">
+            <img src="image/american-express.png" alt="American Express logo">
+            <img src="image/discover.png" alt="Discover logo">
+          </div>
+          <p id="lastFourDigits" aria-live="polite"><strong>Your credit card number ends in </strong></p>
+        </div>
+        <div id="cardDetails"></div>
+      </section>
+    </main>
+  </body>
+</html>

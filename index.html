@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to My Bookshop – curated computer science essentials like Clean Code, Algorithms and more.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+    <title>My Bookshop - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#mainBody" class="skip-link">Skip to main content</a>
+    <header id="header">
+      <div id="webLogo">
+        <img src="image/logo.png" alt="Website logo">
+      </div>
+      <h1 id="pageTitle">My Bookshop</h1>
+    </header>
+
+    <button id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+
+    <nav id="navigationBar" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" class="navigationLink button-like" title="Return to homepage">Home</a></li>
+        <li><a href="about.html" class="navigationLink button-like" title="Learn about our mission">About Us</a></li>
+        <li><a href="contact.html" class="navigationLink button-like" title="Get in touch with us">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <main id="mainBody">
+      <noscript>
+        <div class="noscript-warning">
+          This website works best with JavaScript enabled. Some features like menu toggling may not function without it.
+        </div>
+      </noscript>
+
+      <section id="bookList" aria-labelledby="bookCollection">
+        <h2 id="bookCollection">Book Collection</h2>
+
+        <article class="book">
+          <div class="faceImage">
+            <img src="image/Introduction-to-the-Theory-of-Computation.jpg" alt="Cover of 'Introduction to the Theory of Computation'">
+          </div>
+          <div class="introductionAndPay">
+            <div class="shortIntroduction">
+              <h3>Introduction to the Theory of Computation</h3>
+              <p><em>By Michael Sipser</em></p>
+              <p>
+                The definitive guide to the mathematical foundations of computer science: automata, formal languages, computability,
+                and complexity. Clear explanations and elegant proofs.
+              </p>
+            </div>
+            <div class="payButton">
+              <a href="pay.html" class="button-like" role="button">Pay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="faceImage">
+            <img src="image/Structure-and-Interpretation-of-Computer-Programs-(SICP).jpg" alt="Cover of 'Structure and Interpretation of Computer Programs (SICP)'">
+          </div>
+          <div class="introductionAndPay">
+            <div class="shortIntroduction">
+              <h3>Structure and Interpretation of Computer Programs (SICP)</h3>
+              <p><em>By Harold Abelson &amp; Gerald Jay Sussman</em></p>
+              <p>
+                An influential introduction to core programming ideas using Scheme—abstraction, recursion, interpreters—and the
+                “why” behind code.
+              </p>
+            </div>
+            <div class="payButton">
+              <a href="pay.html" class="button-like" role="button">Pay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="faceImage">
+            <img src="image/Clean-Code-A-Handbook-of-Agile-Software-Craftsmanship.jpg" alt="Cover of 'Clean Code: A Handbook of Agile Software Craftsmanship'">
+          </div>
+          <div class="introductionAndPay">
+            <div class="shortIntroduction">
+              <h3>Clean Code: A Handbook of Agile Software Craftsmanship</h3>
+              <p><em>By Robert C. Martin</em></p>
+              <p>
+                Practical guidance to writing readable, reusable, maintainable code—with real examples and habits of great programmers.
+              </p>
+            </div>
+            <div class="payButton">
+              <a href="pay.html" class="button-like" role="button">Pay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="faceImage">
+            <img src="image/Algorithms.jpg" alt="Cover of 'Algorithms (4th Edition)'">
+          </div>
+          <div class="introductionAndPay">
+            <div class="shortIntroduction">
+              <h3>Algorithms (4th Edition)</h3>
+              <p><em>By Robert Sedgewick &amp; Kevin Wayne</em></p>
+              <p>
+                Clear, visual coverage of sorting, searching, graphs, and strings—balanced between theory and implementation.
+              </p>
+            </div>
+            <div class="payButton">
+              <a href="pay.html" class="button-like" role="button">Pay</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

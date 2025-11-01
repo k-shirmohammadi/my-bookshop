@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Securely enter your card details to complete your book purchase at My Bookshop.">
+    <meta name="robots" content="noindex, nofollow">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+    <title>Payment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#mainBody" class="skip-link">Skip to main content</a>
+    <header id="header">
+      <div id="webLogo">
+        <img src="image/logo.png" alt="Website logo">
+      </div>
+      <h1 id="pageTitle">My Bookshop</h1>
+    </header>
+
+    <button id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+
+    <nav id="navigationBar" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" class="navigationLink button-like" title="Return to homepage">Home</a></li>
+        <li><a href="about.html" class="navigationLink button-like" title="Learn about our mission">About Us</a></li>
+        <li><a href="contact.html" class="navigationLink button-like" title="Get in touch with us">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <main id="mainBody">
+      <section id="paymentDetails" aria-labelledby="paymentOptions">
+        <h2 id="paymentOptions">Payment Options</h2>
+        <div id="paymentMethods">
+          <h3>Debit / Credit Card</h3>
+          <div id="cardLogo">
+            <img src="image/mastercard.png" alt="MasterCard logo">
+            <img src="image/visa.png" alt="Visa Card logo">
+            <img src="image/american-express.png" alt="American Express logo">
+            <img src="image/discover.png" alt="Discover logo">
+          </div>
+        </div>
+
+        <div id="cardDetails">
+          <form id="paymentForm" autocomplete="on" novalidate>
+            <noscript>
+              <div class="noscript-warning">
+                JavaScript is required to complete the payment. Please enable JavaScript in your browser settings.
+              </div>
+            </noscript>
+
+            <label for="cardNumber">Card Number</label>
+            <input 
+              type="text" 
+              id="cardNumber" 
+              name="cc-number"
+              placeholder="Please insert a valid card number" 
+              required 
+              aria-describedby="cardHint cardError"
+              inputmode="numeric"
+              autocomplete="cc-number"
+            >
+            <p id="cardHint" class="inputHint"><strong>(16-digit card number starting with 51–55 for MasterCard.)</strong></p>
+            <p id="cardError" class="inputHint" aria-live="polite"></p>
+
+            <fieldset>
+              <legend>Expiration Date</legend>
+              <div class="expiry-group">
+                <label for="expMonth" class="visuallyHidden">Expiry Month</label>
+                <select id="expMonth" name="cc-exp-month" required autocomplete="cc-exp-month">
+                  <option value="" disabled selected>Select month</option>
+                </select>
+
+                <label for="expYear" class="visuallyHidden">Expiry Year</label>
+                <select id="expYear" name="cc-exp-year" required autocomplete="cc-exp-year">
+                  <option value="" disabled selected>Select year</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <label for="securityCode">Security Code</label>
+            <input 
+              type="text" 
+              id="securityCode" 
+              name="cc-csc"
+              placeholder="Please insert the security code" 
+              required  
+              aria-describedby="securityHint"
+              inputmode="numeric"
+              autocomplete="cc-csc"
+            >
+            <p id="securityHint" class="inputHint"><strong>(3–4 digit code usually on the back of your card.)</strong></p>
+
+            <button type="submit" id="submitButton" class="button-like">Continue</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
